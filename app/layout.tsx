@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
 import "./globals.css";
 import { StoreProvider } from "./components/store-provider";
-export const metadata: Metadata = { title: "ELVORA | Designed for the Journey", description: "Elevated essentials for every drive and journey." };
+export const metadata: Metadata = { metadataBase: new URL("https://elvora-store-git-main-affanshaikh8888888.vercel.app"), title: { default: "ELVORA | Designed for the Journey", template: "%s | ELVORA" }, description: "Thoughtful, elevated essentials for every drive and journey. Discover ELVORA DRIVE and ELVORA VOYAGE.", applicationName: "ELVORA", openGraph: { type: "website", siteName: "ELVORA", title: "ELVORA | Designed for the Journey", description: "Thoughtful essentials for the open road and everywhere in between.", url: "/", locale: "en_IN" }, twitter: { card: "summary", title: "ELVORA | Designed for the Journey", description: "Thoughtful essentials for every drive and journey." }, robots: { index: true, follow: true } };
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) { return <html lang="en"><body><StoreProvider>{children}</StoreProvider></body></html>; }
