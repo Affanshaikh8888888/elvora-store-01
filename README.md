@@ -5,10 +5,11 @@ A premium storefront starter for **ELVORA — Designed for the Journey.** Built 
 ## What's included
 - Responsive storefront with DRIVE and VOYAGE collections
 - Product detail pages and local demo cart
-- Shop, About, Contact and FAQ pages
+- Shop, About, Contact, FAQ and draft policy pages
+- Browser-local admin dashboard preview (not secured; demo data only)
 - INR display and sample catalogue
 - Supabase SQL schema with row-level security policies
-- Environment template and health endpoint
+- Environment variable template and deployment metadata
 
 ## Important launch status
 This is a **starter implementation**, not a live production store. Sample product records/images are illustrative, cart is browser-local, and checkout is intentionally disabled. No payment is captured and no orders are created. Before accepting orders, configure real products, verified product imagery, delivery/return terms, support contact, Supabase project, authenticated admin roles, server-side order creation, Razorpay order creation + signature verification + webhook verification, tax invoices, privacy/consumer disclosures and shipping integration. Have an eligible adult/business owner manage provider accounts and legal/business setup where required.
@@ -21,7 +22,7 @@ This is a **starter implementation**, not a live production store. Sample produc
 
 The site renders in demo mode without Supabase or payment credentials. `NEXT_PUBLIC_SUPABASE_*` values are public client credentials only. Never put the Supabase service-role key or Razorpay secret in a `NEXT_PUBLIC_` variable or browser code.
 
-## Supabase setup
+## Admin preview\nOpen `/admin` to explore the dashboard UI. It has no authentication, uses only local browser demo data, and must not be used for real orders or customer information. Do not expose it as a production admin panel.\n\n## Supabase setup
 1. Create a Supabase project in the appropriate region.
 2. Review and run `supabase/schema.sql` in the SQL editor.
 3. Add the project URL and publishable/anon key to `.env.local`.
