@@ -18,7 +18,7 @@ This is a **starter implementation**, not a live production store. Sample produc
 1. Install Node.js 20.9+.
 2. Copy `.env.example` to `.env.local`.
 3. Run `npm install`.
-4. Run `npm run dev` and open `http://localhost:3000`.
+4. Run `npm run dev` and open `http://localhost:3000`.\n5. Run `npm run typecheck` to validate TypeScript.
 
 The site renders in demo mode without Supabase or payment credentials. `NEXT_PUBLIC_SUPABASE_*` values are public client credentials only. Never put the Supabase service-role key or Razorpay secret in a `NEXT_PUBLIC_` variable or browser code.
 
