@@ -17,7 +17,7 @@ export function StoreProvider({children}:{children:ReactNode}) {
     setHydrated(true);
   },[]);
   useEffect(() => { if(hydrated) window.localStorage.setItem(STORAGE_KEY,JSON.stringify({cart,wishlist})); },[cart,wishlist,hydrated]);
-  const addToCart = useCallback((slug:string) => setCart(current => {const found=current.find(item=>item.slug===slug);return found?current.map(item=>item.slug===slug?{...item,quantity:item.quantity+1}:item):[...current,{slug,quantity:1}]}),[]);
+  const addToCart = useCallback((slug:string) => setCart(current => {const found=current.find(item=>item.slug===slug);return found?current.map(item=>item.slug===slug?{...item,quantity:Math.min(item.quantity+1,20)}:item):[...current,{slug,quantity:1}]}),[]);
   const updateQuantity = useCallback((slug:string,quantity:number) => setCart(current=>quantity<1?current.filter(item=>item.slug!==slug):current.map(item=>item.slug===slug?{...item,quantity:Math.min(quantity,20)}:item)),[]);
   const removeFromCart = useCallback((slug:string) => setCart(current=>current.filter(item=>item.slug!==slug)),[]);
   const toggleWishlist = useCallback((slug:string) => setWishlist(current=>current.includes(slug)?current.filter(item=>item!==slug):[...current,slug]),[]);
